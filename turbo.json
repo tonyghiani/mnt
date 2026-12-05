@@ -1,8 +1,9 @@
 {
-  "targetDefaults": {
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["{projectRoot}/dist"],
+      "outputs": ["dist/**", "*.tsbuildinfo"],
       "cache": true
     },
     "lint": {
@@ -16,11 +17,9 @@
     "test": {
       "dependsOn": ["^test"],
       "cache": true
+    },
+    "update:deps": {
+      "cache": false
     }
-  },
-  "namedInputs": {
-    "default": ["{projectRoot}/**/*", "sharedGlobals"],
-    "sharedGlobals": [],
-    "production": ["default"]
   }
 }

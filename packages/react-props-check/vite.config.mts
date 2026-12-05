@@ -1,11 +1,10 @@
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
-import macrosPlugin from 'vite-plugin-babel-macros';
 import viteTsconfigPaths from 'vite-tsconfig-paths';
 
 export default defineConfig(() => ({
-  plugins: [react(), macrosPlugin(), viteTsconfigPaths()],
+  plugins: [react(), viteTsconfigPaths()],
   build: {
     minify: false,
     lib: {
@@ -28,10 +27,7 @@ export default defineConfig(() => ({
           preserveModulesRoot: 'src'
         }
       ],
-      external: [
-        /^node:.*/, // don't bundle built-in Node.js modules (use protocol imports!),
-        'react/jsx-runtime'
-      ]
+      external: [/^node:.*/, 'react/jsx-runtime']
     }
   }
 }));
