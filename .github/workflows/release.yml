@@ -11,13 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          persist-credentials: false
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -42,11 +40,16 @@ jobs:
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
+      - name: Setup Git Identity
+        run: |
+          git config --local user.name 'github-actions[bot]'
+          git config --local user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
       - name: Version and Publish
-        uses: changesets/action@v1
-        with:
-          version: pnpm exec changeset version
-          publish: pnpm exec changeset publish
+        run: |
+          pnpm exec changeset version
+          git add .
+          git commit -m "chore(release): version packages"
+          pnpm exec changeset publish
         env:
-          GITHUB_TOKEN: ${{ github.token }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
