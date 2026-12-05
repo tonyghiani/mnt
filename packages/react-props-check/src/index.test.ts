@@ -24,4 +24,34 @@ describe('isValidProp', () => {
     // @ts-expect-error
     expect(isValidProp('isShown')).toBe(false);
   });
+
+  test('should return true for React 19 additions', () => {
+    expect(isValidProp('blocking')).toBe(true);
+    expect(isValidProp('popover')).toBe(true);
+    expect(isValidProp('popoverTarget')).toBe(true);
+    expect(isValidProp('popoverTargetAction')).toBe(true);
+    expect(isValidProp('onTransitionStart')).toBe(true);
+    expect(isValidProp('onScrollEnd')).toBe(true);
+    expect(isValidProp('onToggle')).toBe(true);
+    expect(isValidProp('exportparts')).toBe(true);
+    expect(isValidProp('fetchPriority')).toBe(true);
+    expect(isValidProp('imageSizes')).toBe(true);
+    expect(isValidProp('imageSrcSet')).toBe(true);
+    expect(isValidProp('noModule')).toBe(true);
+    expect(isValidProp('part')).toBe(true);
+    expect(isValidProp('ping')).toBe(true);
+    expect(isValidProp('precedence')).toBe(true);
+    expect(isValidProp('webkitdirectory')).toBe(true);
+  });
+
+  test('should return false for props removed in React 19', () => {
+    // @ts-expect-error
+    expect(isValidProp('valueLink')).toBe(false);
+    // @ts-expect-error
+    expect(isValidProp('allowPaymentRequest')).toBe(false);
+    // @ts-expect-error
+    expect(isValidProp('autofocus')).toBe(false);
+    // @ts-expect-error
+    expect(isValidProp('innerHTML')).toBe(false);
+  });
 });
