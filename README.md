@@ -8,8 +8,8 @@
   <a href="https://github.com/tonyghiani/mnt/blob/master/LICENSE" target="_blank">
     <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" />
   </a>
-  <a href="https://lerna.js.org/" target="_blank">
-    <img alt="Lerna" src="https://img.shields.io/badge/maintained%20with-lerna-cc00ff.svg?style=for-the-badge" />
+  <a href="https://turbo.build/" target="_blank">
+    <img alt="Turbo" src="https://img.shields.io/badge/maintained%20with-turbo-0578f4.svg?style=for-the-badge" />
   </a>
   <a href="https://x.com/tonyghiani" target="_blank">
     <img alt="Twitter: tonyghiani" src="https://img.shields.io/twitter/follow/tonyghiani.svg?style=for-the-badge" />

@@ -1,0 +1,18 @@
+{
+  "rules": {
+    "no-unused-vars": "warn",
+    "no-unused-locals": "warn",
+    "no-console": "warn"
+  },
+  "ignores": [
+    "dist/**",
+    "coverage/**",
+    "node_modules/**",
+    "storybook-static/**",
+    ".nx/**",
+    ".next/**",
+    "*.config.*",
+    "vitest.setup.ts",
+    "packages/*/vite.config.mts"
+  ]
+}

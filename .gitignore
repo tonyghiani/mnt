@@ -145,4 +145,11 @@ dist
 .yarn/install-state.gz
 .pnp.*
 
+# pnpm
+pnpm-debug.log*
+.pnpm-store
+
+# turbo
+.turbo/
+
 .nx

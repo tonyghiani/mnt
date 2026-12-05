@@ -1,5 +1,5 @@
 export default {
-  'package.json': 'yarn workspaces run lint:package',
-  '*.{js,ts,tsx}': 'yarn workspaces run lint --fix',
-  '*.{js,ts,tsx,md}': 'prettier --write --ignore-unknown'
+  'package.json': 'pnpm exec sort-package-json',
+  '*.{js,ts,tsx}': ['pnpm exec oxlint', 'pnpm exec eslint --fix'],
+  '*.{js,ts,tsx,md}': 'pnpm exec prettier --write --ignore-unknown'
 };

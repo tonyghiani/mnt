@@ -1,2 +1,4 @@
+if sh -c ": >/dev/tty" >/dev/null 2>/dev/null; then exec >/dev/tty 2>&1; fi
+
 node scripts/printHeader.js "📌 Verify Commit Conventions"
-yarn commitlint --edit $1
+pnpm exec commitlint --edit $1
