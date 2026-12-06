@@ -50,4 +50,6 @@ jobs:
             git push origin main
           fi
       - name: Publish
-        run: pnpm exec changeset publish
+        run: |
+          pnpm exec changeset publish
+          git push origin --tags
