@@ -43,8 +43,9 @@ jobs:
 
       - name: Version packages
         run: |
-          if pnpm exec changeset version; then
-            git add .
+          pnpm exec changeset version || true
+          git add .
+          if ! git diff --staged --quiet; then
             git commit -m "chore(release): version packages [skip ci]"
             git push origin main
           fi
