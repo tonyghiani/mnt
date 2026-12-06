@@ -79,6 +79,15 @@ describe('mnt', () => {
     expect(component.tagName).toBe('SPAN');
   });
 
+  it('should filter out invalid props not accepted by React/DOM', () => {
+    const Button = mnt('button')``;
+    const props = { 'data-test': 'valid' } as Record<string, string>;
+    const { container } = render(<Button {...props}>mnt</Button>);
+    const component = container.firstChild as HTMLElement;
+
+    expect(component.getAttribute('data-test')).toBe('valid');
+  });
+
   it('should render the component node with priority to "as" => "config.as" => "base element"', () => {
     const Button = mnt('button')``;
     const ButtonLink = mnt('button').params({ as: 'a' })``;
