@@ -1,5 +1,11 @@
 # Change Log
 
+## 1.2.0
+
+### Minor Changes
+
+- 6800b12: Modernize for React 19: replace JSX.Element with React.ReactElement, add callback ref and polymorphic "as" ref tests, bump peerDependencies to react >=19 / react-dom >=19
+
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
