@@ -41,10 +41,12 @@ jobs:
           git config --local user.name 'github-actions[bot]'
           git config --local user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
-      - name: Version and Publish
+      - name: Version packages
         run: |
-          pnpm exec changeset version
-          git add .
-          git commit -m "chore(release): version packages [skip ci]"
-          git push origin main
-          pnpm exec changeset publish
+          if pnpm exec changeset version; then
+            git add .
+            git commit -m "chore(release): version packages [skip ci]"
+            git push origin main
+          fi
+      - name: Publish
+        run: pnpm exec changeset publish
