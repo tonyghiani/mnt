@@ -55,6 +55,30 @@ describe('mnt', () => {
     expect(component.tagName).toBe('BUTTON');
   });
 
+  it('should forward a callback ref to the DOM node', () => {
+    const Button = mnt('button')``;
+    let refElement: HTMLButtonElement | null = null;
+    const callbackRef = (element: HTMLButtonElement | null) => {
+      refElement = element;
+    };
+    render(<Button ref={callbackRef}>mnt</Button>);
+
+    expect(refElement?.tagName).toBe('BUTTON');
+  });
+
+  it('should forward a ref to the polymorphic element rendered via "as"', () => {
+    const Button = mnt('button')``;
+    const ref = React.createRef<HTMLSpanElement>();
+    render(
+      <Button as='span' ref={ref}>
+        mnt
+      </Button>
+    );
+    const component = ref.current;
+
+    expect(component.tagName).toBe('SPAN');
+  });
+
   it('should render the component node with priority to "as" => "config.as" => "base element"', () => {
     const Button = mnt('button')``;
     const ButtonLink = mnt('button').params({ as: 'a' })``;
@@ -189,6 +213,11 @@ describe('mnt', () => {
       type MatchesRef = Expect<Equal<ButtonPropsTest['ref'], React.Ref<HTMLButtonElement>>>;
       type SupportExtendedRef = Expect<MatchesProperty<TextPropsTest, 'ref'>>;
       type MatchesExtendedRef = Expect<Equal<TextPropsTest['ref'], React.Ref<HTMLSpanElement>>>;
+
+      // React 19: invalid props are rejected
+      // @ts-expect-error - 'onclick' is not a valid React/DOM prop
+      const badProp = <Button onclick='' />;
+      expect(badProp).toBeTruthy();
 
       // @ts-ignore
       // eslint-disable-next-line no-unused-vars

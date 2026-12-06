@@ -1,6 +1,6 @@
 import './css';
 
-import React, { ElementType, JSX } from 'react';
+import React, { ElementType } from 'react';
 import isValidProp, { type ReactAcceptedProp } from 'react-props-check';
 
 export interface MntProps<TAs = MntComponentType> {
@@ -44,7 +44,7 @@ export interface MntComponent<
   TElement extends MntComponentType = any,
   Props extends object = BaseObject
 > {
-  <TAs extends MntComponentType>(_props: MntComponentProps<TAs, Props>): JSX.Element;
+  <TAs extends MntComponentType>(_props: MntComponentProps<TAs, Props>): React.ReactElement;
 
   _classesFactory: ClassesFactory<Props>;
   _paramsFactory: MntParamsFactory<Props>;
@@ -54,8 +54,7 @@ export interface MntComponent<
 
 export type MntParamsFactory<Props> = (_props: MntProps & Props) => MntProps & Partial<Props>;
 export type MntParamsOrFactory<Props extends object = BaseObject> =
-  | ReturnType<MntParamsFactory<Props>>
-  | MntParamsFactory<Props>;
+  ReturnType<MntParamsFactory<Props>> | MntParamsFactory<Props>;
 
 export type ClassesFactory<Props extends object> = (_props: Merge<Props, MntProps>) => string;
 export type ClassesFactoryOrString<Props extends object> = ClassesFactory<Props> | string;
