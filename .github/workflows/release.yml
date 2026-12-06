@@ -49,7 +49,8 @@ jobs:
         run: |
           pnpm exec changeset version
           git add .
-          git commit -m "chore(release): version packages"
+          git commit -m "chore(release): version packages [skip ci]"
+          git push origin main
           pnpm exec changeset publish
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
